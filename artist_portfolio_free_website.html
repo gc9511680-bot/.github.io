@@ -1,0 +1,271 @@
+<!--
+Artist Portfolio - Single-file Website (Free, Beginner-friendly)
+Instructions:
+1) Save this file as index.html
+2) Replace the placeholder images in the `images/` folder or change <img> src to your images
+3) Optional: Set up Formspree for the contact/commission form (steps below)
+4) Host on GitHub Pages (steps below)
+
+This single file includes: Home, Portfolio (gallery), Commission, About, Contact.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Art & Commissions</title>
+  <meta name="description" content="Professional traditional drawing artist. Commissions open. Contact via WhatsApp / Instagram." />
+  <style>
+    /* Simple, clean styles for a portfolio */
+    :root{--accent:#0b5cff;--maxw:1000px}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;color:#111;background:#f8f8f9}
+    header{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06);position:sticky;top:0;z-index:40}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+    .nav{display:flex;gap:18px;align-items:center;justify-content:space-between}
+    .logo{font-weight:700;letter-spacing:.2px}
+    nav a{color:#111;text-decoration:none;padding:8px;border-radius:8px}
+    nav a.cta{background:var(--accent);color:#fff}
+    .hero{display:flex;gap:24px;align-items:center;padding:48px 0}
+    .hero-left{flex:1}
+    .hero-right{flex:1;text-align:center}
+    h1{font-size:32px;margin:0 0 12px}
+    p.lead{margin:0 0 16px;color:#333}
+    .buttons{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:8px;text-decoration:none}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.ghost{border:1px solid #ddd;background:#fff;color:#111}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .card{background:#fff;border-radius:10px;padding:8px;box-shadow:0 6px 16px rgba(17,17,17,.04);cursor:pointer}
+    .card img{width:100%;height:200px;object-fit:cover;border-radius:8px}
+
+    /* Sections */
+    section{padding:48px 0}
+    h2{margin:0 0 18px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+    /* Footer */
+    footer{background:#fff;padding:20px 0;border-top:1px solid #eee}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:60}
+    .lightbox img{max-width:90%;max-height:90%}
+
+    /* Responsive */
+    @media(max-width:800px){
+      .hero{flex-direction:column;text-align:left}
+      .hero-right{text-align:left}
+      .grid-2{grid-template-columns:1fr}
+      .card img{height:160px}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">YourName Art</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#commission">Commission</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="wrap hero">
+      <div class="hero-left">
+        <h1>Professional Traditional Drawing Artist</h1>
+        <p class="lead">Custom pencil and charcoal portraits, pet portraits, and realistic sketches. Commissions open — limited slots each month.</p>
+        <div class="buttons">
+          <a href="#commission" class="btn primary">Book a Commission</a>
+          <a href="#portfolio" class="btn ghost">View Portfolio</a>
+        </div>
+
+        <ul style="margin-top:16px;color:#555">
+          <li>Quick turnaround (sample timeline on Commission page)</li>
+          <li>Worldwide shipping for physical artworks</li>
+          <li>High-resolution scans for digital delivery</li>
+        </ul>
+      </div>
+      <div class="hero-right">
+        <!-- Replace with your hero artwork -->
+        <img src="images/hero-sample.jpg" alt="Featured artwork" style="max-width:320px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08)">
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="wrap">
+      <h2>Portfolio</h2>
+      <p style="color:#444">Click any image to enlarge. Replace the images in /images with your artworks (mobile-friendly).</p>
+      <div class="gallery" id="gallery">
+        <!-- Replace these image src values with your real images -->
+        <div class="card"><img src="images/art1.jpg" alt="art1" data-full="images/art1-large.jpg"></div>
+        <div class="card"><img src="images/art2.jpg" alt="art2" data-full="images/art2-large.jpg"></div>
+        <div class="card"><img src="images/art3.jpg" alt="art3" data-full="images/art3-large.jpg"></div>
+        <div class="card"><img src="images/art4.jpg" alt="art4" data-full="images/art4-large.jpg"></div>
+        <div class="card"><img src="images/art5.jpg" alt="art5" data-full="images/art5-large.jpg"></div>
+        <div class="card"><img src="images/art6.jpg" alt="art6" data-full="images/art6-large.jpg"></div>
+      </div>
+    </section>
+
+    <!-- COMMISSION -->
+    <section id="commission" class="wrap">
+      <h2>Commission Details</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Services / Price Guide</h3>
+          <ul>
+            <li><strong>Head & Shoulders Portrait</strong> — ₹1200–₹2500 (paper size A4, pencil)</li>
+            <li><strong>Full-body Portrait</strong> — ₹2500–₹5000 (depends on complexity)</li>
+            <li><strong>Pet Portrait (Single)</strong> — ₹1000–₹2200</li>
+            <li><strong>Custom Scenes / Group</strong> — Price on request</li>
+          </ul>
+
+          <h3>Process (Simple & Clear)</h3>
+          <ol>
+            <li>Client sends reference photo(s) via WhatsApp / Instagram DM.</li>
+            <li>I confirm pricing and delivery time; 30–50% advance payment.</li>
+            <li>Sketch preview sent for approval (1 free revision).</li>
+            <li>Final artwork produced; remaining payment and delivery (scan + shipping if physical).</li>
+          </ol>
+
+          <h3>Timeline</h3>
+          <p>Typical turnaround: 7–14 days for single portrait. Complex/group works take longer (quoted case-by-case).</p>
+
+          <h3>Payment & Shipping</h3>
+          <p>I accept UPI / Bank transfer. For physical delivery I will provide shipping cost after packaging. International buyers: scan + digital delivery available.</p>
+
+          <h3>Why choose me?</h3>
+          <p>Traditional pencil & charcoal shading, detailed textures, realistic likeness — handcrafted with care. Limited weekly slots ensure quality.</p>
+
+        </div>
+        <div>
+          <h3>Ready-made Commission Text (Copy & Paste for Instagram / DM)</h3>
+          <textarea style="width:100%;height:220px;padding:12px;border-radius:8px;border:1px solid #ddd;">Hi! I’d like to order a commission.
+Type: Portrait (head & shoulders)
+Reference: [attach photo]
+Size: A4 pencil
+Preferred deadline: [date]
+Shipping address: [if physical]
+Payment method: UPI/Bank transfer
+Thanks! — [Your Name]</textarea>
+
+          <h3>Book Now</h3>
+          <p>Fastest way: WhatsApp (click below) — share reference photo and message.</p>
+          <a class="btn primary" href="https://wa.me/919999999999?text=Hello%2C%20I%20want%20to%20order%20a%20portrait%20commission" target="_blank">Chat on WhatsApp</a>
+          <p style="margin-top:12px">Or message on Instagram: <a href="https://instagram.com/yourhandle" target="_blank">@yourhandle</a></p>
+
+          <h3 style="margin-top:18px">Commission Form</h3>
+          <!-- Replace the form action with your Formspree endpoint or other form handler -->
+          <form id="commissionForm" action="https://formspree.io/f/your_form_id" method="POST">
+            <label style="display:block;margin-bottom:6px">Name</label>
+            <input name="name" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #ddd">
+            <label style="display:block;margin-bottom:6px">Email or WhatsApp</label>
+            <input name="contact" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #ddd">
+            <label style="display:block;margin-bottom:6px">Commission details (type, size, reference link)</label>
+            <textarea name="details" required style="width:100%;height:90px;padding:8px;border-radius:6px;border:1px solid #ddd;margin-bottom:8px"></textarea>
+            <input type="hidden" name="_subject" value="New commission request">
+            <button class="btn primary" type="submit">Send Request</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap">
+      <h2>About Me</h2>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <img src="images/me.jpg" alt="artist" style="width:120px;height:120px;border-radius:10px;object-fit:cover">
+        <div>
+          <p style="margin:0 0 8px">Hi, main [Your Name] hoon — traditional pencil/charcoal artist. Main realistic portraits aur pet portraits banata/banati hoon. Main beginner friendly process follow karta/karti hoon aur har ek piece ko personal attention deta/deti hoon.</p>
+          <p style="margin:0;color:#555">Available for commissions. Follow me on Instagram for reels and process videos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap">
+      <h2>Contact</h2>
+      <p>Quick contact options:</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn primary" href="https://wa.me/919999999999?text=Hi%20I%20found%20your%20website%20and%20want%20to%20order" target="_blank">WhatsApp</a>
+        <a class="btn ghost" href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+        <a class="btn ghost" href="https://youtube.com/channel/yourchannel" target="_blank">YouTube</a>
+      </div>
+
+      <h3 style="margin-top:18px">Contact Form</h3>
+      <!-- Same Formspree form as above; you can duplicate or re-use -->
+      <form action="https://formspree.io/f/your_form_id" method="POST">
+        <input name="name" placeholder="Name" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #ddd">
+        <input name="email" placeholder="Email" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #ddd">
+        <textarea name="message" placeholder="Message" required style="width:100%;height:120px;padding:8px;border-radius:6px;border:1px solid #ddd;margin-bottom:8px"></textarea>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> YourName Art — All rights reserved</div>
+      <div style="color:#666">Follow: <a href="https://instagram.com/yourhandle">Instagram</a> • <a href="https://facebook.com/yourpage">Facebook</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" src="" alt=""> 
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple lightbox
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    gallery.addEventListener('click', e => {
+      const img = e.target.closest('img');
+      if (!img) return;
+      const src = img.dataset.full || img.src;
+      lightboxImg.src = src;
+      lightbox.style.display = 'flex';
+    });
+    function closeLightbox(e){
+      if (e.target !== lightbox && e.target !== lightboxImg) return;
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+    }
+
+    // Commission form: show basic success message (Formspree will actually handle submission)
+    const commissionForm = document.getElementById('commissionForm');
+    if(commissionForm){
+      commissionForm.addEventListener('submit', function(e){
+        // let Formspree handle it; optionally show a small note
+        setTimeout(()=>alert('Thank you! Your request was sent. I will reply soon.'), 300);
+      });
+    }
+
+    // Helpful: replace phone & instagram handle quickly via a setup function
+    function setupYourInfo(phone, insta){
+      // phone in international format without + e.g. 919999999999
+      const waLinks = document.querySelectorAll('a[href*="wa.me"]');
+      waLinks.forEach(a=>a.href = `https://wa.me/${phone}?text=Hello%2C%20I%20want%20to%20order%20a%20portrait%20commission`);
+      const instaLinks = document.querySelectorAll('a[href*="instagram.com"]');
+      instaLinks.forEach(a=>a.href = `https://instagram.com/${insta}`);
+    }
+    // Example: setupYourInfo('919999999999','yourhandle');
+  </script>
+</body>
+</html>
